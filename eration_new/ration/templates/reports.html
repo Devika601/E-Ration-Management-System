@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="text-success mb-4">System Reports</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3 text-center">
+            <h5>Total Stock</h5>
+            <h2>{{ total_stock }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-3 text-center">
+            <h5>Total Orders</h5>
+            <h2>{{ total_orders }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark p-3 text-center">
+            <h5>Pending Orders</h5>
+            <h2>{{ pending_orders }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+    <div class="col-md-6">
+        <div class="card bg-info text-white p-3 text-center">
+            <h5>Approved Orders</h5>
+            <h2>{{ approved_orders }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card bg-danger text-white p-3 text-center">
+            <h5>Rejected Orders</h5>
+            <h2>{{ rejected_orders }}</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

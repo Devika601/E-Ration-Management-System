@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Manage Orders</h2>
+<form method="GET" class="mb-3">
+
+    <select name="status" class="form-select">
+
+        <option value="">All Orders</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+
+    </select>
+
+    <br>
+
+    <button class="btn btn-primary">
+        Filter
+    </button>
+
+</form>
+<table class="table table-bordered">
+
+<thead class="table-dark">
+
+<tr>
+    <th>User</th>
+    <th>Item</th>
+    <th>Quantity</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for order in orders %}
+
+<tr>
+
+<td>{{ order.user.username }}</td>
+
+<td>{{ order.stock.item_name }}</td>
+
+<td>{{ order.quantity }}</td>
+
+<td>{{ order.status }}</td>
+
+<td>
+
+<a href="/approve/{{ order.id }}/"
+class="btn btn-success btn-sm">
+
+Approve
+
+</a>
+
+<a href="/reject/{{ order.id }}/"
+class="btn btn-danger btn-sm">
+
+Reject
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="5" class="text-center">
+
+No Orders Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="card p-4">
+
+<h2 class="text-success text-center">My Profile</h2>
+
+<hr>
+
+<p><strong>Username:</strong> {{ request.user.username }}</p>
+
+<p><strong>Email:</strong> {{ request.user.email }}</p>
+
+{% if profile %}
+
+<p><strong>Card Type:</strong> {{ profile.card_type }}</p>
+
+<p><strong>Monthly Quota:</strong> {{ profile.monthly_quota }} kg</p>
+
+<p><strong>Remaining Quota:</strong> {{ profile.remaining_quota }} kg</p>
+
+{% else %}
+
+<p>No ration card assigned.</p>
+
+{% endif %}
+
+<a href="/dashboard/" class="btn btn-primary mt-3">
+Back to Dashboard
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

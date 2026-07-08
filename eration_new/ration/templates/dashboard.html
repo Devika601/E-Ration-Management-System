@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4 text-success">User Dashboard</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card text-center p-3 bg-success text-white">
+            <h5>Available Items</h5>
+            <h2>{{ stocks|length }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center p-3 bg-primary text-white">
+            <h5>My Orders</h5>
+            <h2>{{ orders|length }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center p-3 bg-warning text-dark">
+            <h5>Status</h5>
+            <h2>Active</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="card p-3 mb-4">
+
+    <h4>Ration Card Details</h4>
+
+    {% if profile %}
+
+    <p><strong>Card Type:</strong> {{ profile.card_type }}</p>
+
+    <p><strong>Monthly Quota:</strong> {{ profile.monthly_quota }} kg</p>
+
+    <p><strong>Remaining Quota:</strong> {{ profile.remaining_quota }} kg</p>
+
+    {% else %}
+
+    <p>No ration card assigned.</p>
+
+    {% endif %}
+
+</div>
+
+<div class="card p-4">
+
+    <h4>Available Stock</h4>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-success">
+
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for stock in stocks %}
+
+            <tr>
+
+                <td>{{ stock.item_name }}</td>
+
+                <td>{{ stock.quantity }}</td>
+
+                <td>₹{{ stock.price }}</td>
+
+            </tr>
+
+        {% empty %}
+
+            <tr>
+
+                <td colspan="3" class="text-center">
+                    No Stock Available
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <a href="/order/" class="btn btn-success">
+        Place Order
+    </a>
+
+</div>
+
+<br>
+
+<div class="card p-4">
+
+<h4>My Orders</h4>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Item</th>
+<th>Quantity</th>
+<th>Status</th>
+<th>Receipt</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for order in orders %}
+
+<tr>
+
+<td>{{ order.stock.item_name }}</td>
+
+<td>{{ order.quantity }}</td>
+
+<td>{{ order.status }}</td>
+
+<td>
+    <a href="/receipt/{{ order.id }}/" class="btn btn-info btn-sm">
+        Receipt
+    </a>
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4" class="text-center">
+No Orders Found
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

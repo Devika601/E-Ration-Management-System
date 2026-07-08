@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<h2 class="text-success">Receipt</h2>
+
+<hr>
+
+<p><strong>User:</strong> {{ order.user.username }}</p>
+
+<p><strong>Item:</strong> {{ order.stock.item_name }}</p>
+
+<p><strong>Quantity:</strong> {{ order.quantity }} kg</p>
+
+<p><strong>Price per kg:</strong> ₹{{ order.stock.price }}</p>
+
+<p><strong>Total Amount:</strong> ₹{{ total }}</p>
+
+<p><strong>Status:</strong> {{ order.status }}</p>
+
+<hr>
+
+<button onclick="window.print()" class="btn btn-primary">
+Print Receipt
+</button>
+
+<a href="/dashboard/" class="btn btn-success">
+Back
+</a>
+
+</div>
+
+{% endblock %}
